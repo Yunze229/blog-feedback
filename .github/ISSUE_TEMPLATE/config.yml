@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Comment on a specific post / 给某篇文章留言
+    url: https://duyunze.com
+    about: Use the comment box at the bottom of the post itself (giscus). This tracker is for cross-cutting feedback, not per-post discussion.
+  - name: ✉ Email mom / 邮件给妈妈
+    url: mailto:hxz49@hotmail.com
+    about: For anything sensitive, anything you'd rather not say in public, or if you don't have a GitHub account.

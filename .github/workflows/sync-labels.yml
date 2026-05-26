@@ -1,0 +1,26 @@
+name: Sync labels
+
+# Keep the GitHub label set in sync with .github/labels.yml. Runs whenever
+# labels.yml changes on main. Additive by default — extra labels you create
+# manually on the website won't get deleted.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/labels.yml'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: EndBug/label-sync@v2
+        with:
+          config-file: .github/labels.yml
+          delete-other-labels: false

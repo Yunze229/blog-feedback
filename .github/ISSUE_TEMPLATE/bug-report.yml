@@ -1,0 +1,54 @@
+name: 🐛 Bug / 站点坏了
+description: Something on duyunze.com isn't working — a 404, broken layout, image not loading, form failing.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! / 感谢报 bug！
+
+        Personal data doesn't belong here — this is a public tracker. Email mom (hxz49@hotmail.com) for anything sensitive.
+
+  - type: input
+    id: page-url
+    attributes:
+      label: Page URL / 出问题的页面
+      description: Where did you see the bug? Full URL is best.
+      placeholder: https://duyunze.com/posts/...
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened? / 发生了什么？
+      description: Describe what you saw vs. what you expected.
+      placeholder: |
+        - I clicked X
+        - Then Y happened
+        - But I expected Z
+    validations:
+      required: true
+
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser / 浏览器
+      options:
+        - Safari (Mac/iPhone)
+        - Chrome (any device)
+        - Firefox
+        - Edge
+        - WeChat in-app browser / 微信
+        - Other
+    validations:
+      required: false
+
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot / 截图
+      description: Drag & drop a screenshot here if it helps. Optional.
+    validations:
+      required: false

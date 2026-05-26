@@ -1,0 +1,34 @@
+# Single-source label registry. EndBug/label-sync@v2 runs on push to main
+# and reconciles the GitHub side with this file. Keep small — for a single-
+# maintainer blog, 4 axes × 2-3 values is more than enough.
+
+# Type — what kind of issue
+- name: bug
+  color: d73a4a
+  description: Site is broken / 站点坏了
+
+- name: typo
+  color: cfd3d7
+  description: Typo, wrong translation, factual error / 错别字、翻译错误
+
+- name: feature
+  color: a2eeef
+  description: New feature idea / 新功能建议
+
+# Priority — Claude triage adds these; mom can override
+- name: priority:high
+  color: b60205
+  description: Look at this first / 优先处理
+
+- name: priority:low
+  color: 0e8a16
+  description: When there's time / 有空再看
+
+# Language — which language the issue affects
+- name: lang:zh
+  color: fbca04
+  description: 中文相关
+
+- name: lang:en
+  color: fbca04
+  description: English-related

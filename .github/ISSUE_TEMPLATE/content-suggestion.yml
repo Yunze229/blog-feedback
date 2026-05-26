@@ -1,0 +1,46 @@
+name: ✏️ Typo / Translation / 错别字
+description: Found a typo, a wrong translation, or a factual mistake in a post?
+title: "[content] "
+labels: ["typo"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for catching it! Small fixes make the blog better.
+
+  - type: input
+    id: page-url
+    attributes:
+      label: Page URL / 哪一页
+      placeholder: https://duyunze.com/posts/...
+    validations:
+      required: true
+
+  - type: textarea
+    id: where
+    attributes:
+      label: Where on the page? / 在文章的哪个位置？
+      description: Quote the sentence containing the issue, or paste a screenshot.
+      placeholder: |
+        e.g. The second paragraph under "## Materials" says "...".
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested fix / 建议怎么改
+      description: How would you rewrite it? (Optional but helpful.)
+    validations:
+      required: false
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language / 语言
+      options:
+        - Chinese / 中文
+        - English / 英文
+        - Both — translation mismatch / 两种都有，是翻译不一致
+    validations:
+      required: false
