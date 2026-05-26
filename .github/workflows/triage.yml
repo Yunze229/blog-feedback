@@ -1,0 +1,70 @@
+name: Triage
+
+# When a new issue lands, ask Claude to apply labels (priority + lang) and
+# post a short summary comment so mom can see at a glance what kind of issue
+# it is. Claude is constrained: it must NOT modify title/body and must NOT
+# close issues. Borrowed from xiaolai/lixiaolai-com-issues; same pattern.
+#
+# Requires repo secret ANTHROPIC_API_KEY (set via Settings → Secrets and
+# variables → Actions). Without it, the action errors and the issue stays
+# unlabeled — fine, mom triages manually.
+
+on:
+  issues:
+    types: [opened, reopened]
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    if: ${{ !contains(github.event.issue.body || '', '[skip triage]') }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          allowed_tools: "Bash(gh issue *),Bash(gh search issues *)"
+          prompt: |
+            You are the triage bot for `Yunze229/blog-feedback`, the public
+            issue tracker for https://duyunze.com (a 10-year-old's bilingual
+            blog, maintained by his mom).
+
+            Triage issue #${{ github.event.issue.number }}:
+              Title:  ${{ github.event.issue.title }}
+              Author: ${{ github.event.issue.user.login }}
+
+            The body is in the GH event payload. Read it.
+
+            Do these six things, no more:
+
+            1. **Type label**: ensure exactly one of `bug` / `typo` / `feature`
+               is applied. The issue template adds one by default — only swap
+               if the body clearly belongs to a different category.
+            2. **Language label**: add `lang:zh` if the issue is primarily
+               about Chinese content / Chinese UI, `lang:en` if English, both
+               if a translation mismatch is mentioned. Skip if it's neither
+               (rare).
+            3. **Priority label**: add `priority:high` ONLY if the issue
+               describes (a) a hard 404 / broken page, (b) a security or
+               privacy problem, or (c) a typo in a post less than 7 days old.
+               Otherwise add `priority:low`. Default to low when unsure.
+            4. **Duplicate check**: run `gh search issues --repo Yunze229/blog-feedback --state all "<keywords from title>"`.
+               If there's an obvious duplicate, mention its number in the
+               summary comment (don't close — let mom decide).
+            5. **Summary comment**: post ONE comment, max 5 lines, plain
+               markdown. Format:
+                 > **Triage**: <one-sentence summary>
+                 > **Type**: <type>  · **Lang**: <lang>  · **Priority**: <p>
+                 > **Suggested fix**: <one-line idea, if obvious>
+                 > <duplicate note, if any>
+                 > _— Claude_
+            6. **Do NOT** modify the issue title or body. **Do NOT** close
+               the issue. **Do NOT** add any label not listed in
+               `.github/labels.yml`.
+
+            If the issue body is empty or nonsensical (drive-by spam), apply
+            label `priority:low` and skip the summary comment.
